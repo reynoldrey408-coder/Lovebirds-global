@@ -14,10 +14,11 @@ function loadGroupFeedback(){
  patch.src="/group-join-feedback.js?v=lb-profile-actions-independent-20261226";
  document.head.appendChild(patch);
 }
-s.src="/community-main.js?v=lb-fast-startup-20261227";
+s.fetchPriority="high";
+s.src="/community-main.js?v=lb-easy-auth-20261229";
 s.onload=loadGroupFeedback;
 s.onerror=function(){
- if(!retried){retried=true;const retry=document.createElement("script");retry.src="/community-main.js?v=lb-syntax-refresh-20261217";retry.onload=loadGroupFeedback;retry.onerror=showStartupError;document.head.appendChild(retry)}
+ if(!retried){retried=true;const retry=document.createElement("script");retry.src="/community-main.js?v=lb-easy-auth-20261229";retry.onload=loadGroupFeedback;retry.onerror=showStartupError;document.head.appendChild(retry)}
  else showStartupError();
 };
 document.head.appendChild(s);
