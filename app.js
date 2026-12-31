@@ -15,10 +15,10 @@ function loadGroupFeedback(){
  document.head.appendChild(patch);
 }
 s.fetchPriority="high";
-s.src="/community-main.js?v=lb-chat-pagination-performance-20261231";
+s.src="/community-main.js?v=lb-member-speed-pass2-20261231";
 s.onload=loadGroupFeedback;
 s.onerror=function(){
- if(!retried){retried=true;const retry=document.createElement("script");retry.src="/community-main.js?v=lb-chat-pagination-performance-20261231";retry.onload=loadGroupFeedback;retry.onerror=showStartupError;document.head.appendChild(retry)}
+ if(!retried){retried=true;const retry=document.createElement("script");retry.src="/community-main.js?v=lb-member-speed-pass2-20261231";retry.onload=loadGroupFeedback;retry.onerror=showStartupError;document.head.appendChild(retry)}
  else showStartupError();
 };
 document.head.appendChild(s);
