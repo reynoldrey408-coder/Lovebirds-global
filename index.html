@@ -585,9 +585,14 @@ body.lb-light-theme #appView .profile-card{background:#e9e9ed!important}
 body.lb-light-theme #appView .profile-info,body.lb-light-theme #appView .profile-info *{color:#fff!important}
 body.lb-light-theme .auth,body.lb-light-theme .panel{background:#fff!important;color:#17171b!important;border-color:#ddd!important}
 body.lb-light-theme .field input,body.lb-light-theme .field select,body.lb-light-theme .field textarea{background:#fff!important;color:#17171b!important;border-color:#ccc!important}
-#lbThemeToggle{position:fixed;right:12px;top:12px;z-index:9999;padding:9px 13px;border:1px solid #b78d4b;border-radius:24px;background:#17171b;color:#fff;font-size:12px;font-weight:800;box-shadow:0 3px 12px #0003}
-body.lb-light-theme #lbThemeToggle{background:#fff;color:#4a142b;border-color:#aaa}
-@media(max-width:620px){#lbThemeToggle{top:10px;right:10px;padding:8px 11px;font-size:11px}}
+.lb-profile-top-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important}
+.lb-profile-top-actions .lb-profile-action{width:auto!important;min-width:0!important;height:38px!important;padding:0 11px!important;border-radius:22px!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important}
+.lb-profile-top-actions #lbThemeToggle{background:#17171b!important;color:#fff!important;border:1px solid #b78d4b!important}
+.lb-profile-top-actions #lbInstallApp{background:#4a142b!important;color:#fff!important;border:1px solid #b78d4b!important}
+body.lb-light-theme .lb-profile-top-actions #lbThemeToggle{background:#fff!important;color:#4a142b!important}
+body.lb-light-theme .lb-profile-top-actions #lbInstallApp{background:#fff!important;color:#4a142b!important}
+#lbInstallApp[hidden]{display:none!important}
+@media(max-width:620px){.lb-profile-top-actions{gap:5px!important}.lb-profile-top-actions .lb-profile-action{height:34px!important;padding:0 8px!important;font-size:10px!important}}
 </style>
 <script id="lb-full-theme-toggle">
 (function(){
@@ -598,15 +603,30 @@ body.lb-light-theme #lbThemeToggle{background:#fff;color:#4a142b;border-color:#a
   if(b){b.textContent=theme==="light"?"☾ Dark":"☀ Light";b.setAttribute("aria-label",theme==="light"?"Switch to dark theme":"Switch to light theme");b.setAttribute("aria-pressed",String(theme==="light"));}
   const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=theme==="light"?"#f4f4f6":"#4a142b";
  }
- function init(){
-  if(!document.getElementById("lbThemeToggle")){
-   const b=document.createElement("button");b.id="lbThemeToggle";b.type="button";b.onclick=function(){const next=document.body.classList.contains("lb-light-theme")?"dark":"light";try{localStorage.setItem(key,next)}catch(e){}apply(next)};
-   document.body.appendChild(b);
-  }
-  let theme="dark";try{theme=localStorage.getItem(key)||"dark"}catch(e){}
-  apply(theme);
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+ document.addEventListener("click",function(e){
+  const b=e.target.closest("#lbThemeToggle");if(!b)return;
+  const next=document.body.classList.contains("lb-light-theme")?"dark":"light";
+  try{localStorage.setItem(key,next)}catch(err){}
+  apply(next);
+ });
+ let theme="dark";try{theme=localStorage.getItem(key)||"dark"}catch(e){}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>apply(theme),{once:true});else apply(theme);
+})();
+</script>
+<style id="lb-install-ui">#lbInstallApp[hidden]{display:none!important}</style>
+<script id="lb-pwa-install">
+(function(){
+ let installPrompt=null;
+ function getButton(){return document.getElementById("lbInstallApp")}
+ document.addEventListener("click",async function(e){
+  const b=e.target.closest("#lbInstallApp");if(!b)return;
+  if(installPrompt){installPrompt.prompt();try{await installPrompt.userChoice}catch(err){}installPrompt=null;b.hidden=true;return;}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  alert(ios?"To install LOVERBIRDS GLOBAL, tap Share in Safari, then choose Add to Home Screen.":"To install LOVERBIRDS GLOBAL, open your browser menu and choose Install app or Add to Home screen.");
+ });
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installPrompt=e;const b=getButton();if(b)b.hidden=false;});
+ window.addEventListener("appinstalled",function(){installPrompt=null;const b=getButton();if(b)b.hidden=true;});
+ if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(e){console.warn("App install service worker registration failed",e);});}
 })();
 </script><style id="lb-install-ui">#lbInstallApp{position:fixed;right:12px;top:58px;z-index:9998;padding:8px 13px;border:1px solid #b78d4b;border-radius:24px;background:#4a142b;color:#fff;font-size:12px;font-weight:800;box-shadow:0 3px 12px #0003}body.lb-light-theme #lbInstallApp{background:#fff;color:#4a142b;border-color:#aaa}#lbInstallApp[hidden]{display:none!important}@media(max-width:620px){#lbInstallApp{top:54px;right:10px;padding:8px 11px;font-size:11px}}</style>
 <script id="lb-pwa-install">
