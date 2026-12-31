@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
 <title id="title">LBG — LOVERBIRDS GLOBAL</title>
+<defs>
+ <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0a6"/><stop offset=".38" stop-color="#ff9c27"/><stop offset="1" stop-color="#e93624"/></linearGradient>
+</defs>
 <rect width="512" height="512" rx="112" fill="#4a142b"/>
 <rect x="17" y="17" width="478" height="478" rx="98" fill="none" stroke="#8e5268" stroke-width="5"/>
-<text x="256" y="310" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="900" letter-spacing="-9" fill="#fff8ef">LBG</text>
+<path d="M256 190c-55-38-38-89-8-126 2 37 27 42 24 69 24-24 33-48 27-78 54 49 74 91 51 133-16 30-48 45-94 45-48 0-80-23-89-57-8-30 7-57 30-80-3 39 12 66 59 94Z" fill="url(#fire)" stroke="#ffd58b" stroke-width="7" stroke-linejoin="round"/>
+<path d="M256 205c-25-18-17-43-4-61 3 17 14 22 13 35 13-12 16-25 13-37 24 24 31 43 20 61-8 13-22 20-42 20-20 0-34-10-38-24-3-13 3-25 13-35-1 19 7 30 25 41Z" fill="#fff4d6"/>
+<text x="256" y="390" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="900" letter-spacing="-9" fill="#fff8ef">LBG</text>
 </svg>
