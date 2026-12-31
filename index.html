@@ -600,7 +600,7 @@ body.lb-light-theme .lb-profile-top-actions #lbInstallApp{background:#fff!import
  function apply(theme){
   document.body.classList.toggle("lb-light-theme",theme==="light");
   const b=document.getElementById("lbThemeToggle");
-  if(b){b.textContent=theme==="light"?"☾ Dark":"☀ Light";b.setAttribute("aria-label",theme==="light"?"Switch to dark theme":"Switch to light theme");b.setAttribute("aria-pressed",String(theme==="light"));}
+  if(b){const label=theme==="light"?"☾ Dark":"☀ Light";if(b.textContent!==label)b.textContent=label;b.setAttribute("aria-label",theme==="light"?"Switch to dark theme":"Switch to light theme");b.setAttribute("aria-pressed",String(theme==="light"));}
   const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=theme==="light"?"#f4f4f6":"#4a142b";
  }
  document.addEventListener("click",function(e){
