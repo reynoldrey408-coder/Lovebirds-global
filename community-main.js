@@ -171,7 +171,7 @@ async function messages(){
  const leaveChat=()=>render("discover");
  const logoutChat=async()=>{if(window.__lbChatChannel){await db.removeChannel(window.__lbChatChannel);window.__lbChatChannel=null}await db.auth.signOut();session=null;profile=null;appView.classList.add("hidden");authView.classList.remove("hidden");mode("login")};
  try{
-  let {data:ms,error}=await db.from("matches").select("id,user_one,user_two,created_at").order("created_at",{ascending:false}).limit(100);if(error)throw error;
+  let {data:ms,error}=await db.from("matches").select("id,user_one,user_two,created_at").or("user_one.eq."+session.user.id+",user_two.eq."+session.user.id).order("created_at",{ascending:false}).limit(100);if(error)throw error;
   let {data:hiddenChats,error:hiddenError}=await db.from("hidden_conversations").select("match_id").eq("user_id",session.user.id);if(hiddenError)throw hiddenError;const hiddenIds=new Set((hiddenChats||[]).map(x=>x.match_id));ms=(ms||[]).filter(x=>!hiddenIds.has(x.id));
   if(!ms?.length){h.innerHTML='<div class="chat-page"><header class="chat-heading"><button type="button" class="chat-inbox-back" id="chatInboxBack" aria-label="Back">‹</button><h1>Chat</h1></header><div class="chat-search">⌕ <input id="chatSearch" placeholder="Search 0 matches"></div><section class="chat-stories"><h3>Start New Chat</h3><div class="chat-empty-story">♥</div></section><section class="chat-list"><h3>Messages</h3><div class="empty"><h2>No conversations yet</h2><p>Make a match to start chatting.</p></div></section></div>';$("chatInboxBack").onclick=leaveChat;return}
   let ids=ms.map(m=>m.user_one===session.user.id?m.user_two:m.user_one);
