@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
 <title id="title">LOVERBIRDS GLOBAL</title>
-<rect width="512" height="512" rx="116" fill="#f52f50"/>
-<path fill="#fff" d="M256 402c-18-14-126-91-157-168-28-69 7-139 76-145 36-3 66 16 81 46 15-30 45-49 81-46 69 6 104 76 76 145-31 77-139 154-157 168Z"/>
-<path fill="#f52f50" d="M256 354c-34-25-93-75-111-120-17-42 2-82 40-85 28-2 48 18 54 45 6-27 26-47 54-45 38 3 57 43 40 85-18 45-77 95-111 120Z"/>
-<path fill="#fff" d="M256 354c-27-20-70-56-91-91 26 4 49-5 65-24 11-13 20-29 26-47 6 18 15 34 26 47 16 19 39 28 65 24-21 35-64 71-91 91Z"/>
-<path fill="#f52f50" d="M256 322c-15-12-31-26-44-41 18-3 33-12 44-26 11 14 26 23 44 26-13 15-29 29-44 41Z"/>
+<rect width="512" height="512" rx="116" fill="#4a142b"/>
+<circle cx="256" cy="256" r="166" fill="none" stroke="#fff8ef" stroke-width="24"/>
+<path d="M90 256h332M256 90v332" fill="none" stroke="#fff8ef" stroke-width="17" stroke-linecap="round"/>
+<path d="M256 90c-55 43-83 101-83 166s28 123 83 166M256 90c55 43 83 101 83 166s-28 123-83 166" fill="none" stroke="#fff8ef" stroke-width="18" stroke-linecap="round"/>
+<path d="M119 174c39 27 86 41 137 41s98-14 137-41M119 338c39-27 86-41 137-41s98 14 137 41" fill="none" stroke="#fff8ef" stroke-width="15" stroke-linecap="round"/>
 </svg>
