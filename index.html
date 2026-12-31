@@ -656,4 +656,30 @@ body.lb-light-theme .lb-profile-top-actions #lbInstallApp{background:#fff!import
  window.addEventListener("appinstalled",function(){installPrompt=null;close()});
  if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(e){console.warn("App install service worker registration failed",e)});}
 })();
-</script><script id="lbFiveSecondSplashTimer">(function(){var splash=document.getElementById("lbFiveSecondSplash");if(!splash)return;window.setTimeout(function(){splash.classList.add("lb-splash-hide");window.setTimeout(function(){splash.remove()},260)},5000)})();</script></body></html>
+</script><script id="lbFiveSecondSplashTimer">(function(){var splash=document.getElementById("lbFiveSecondSplash");if(!splash)return;window.setTimeout(function(){splash.classList.add("lb-splash-hide");window.setTimeout(function(){splash.remove()},260)},5000)})();</script>
+<style id="lb-global-install-button">
+#lbInstallApp{position:fixed;right:12px;top:58px;z-index:9998;padding:8px 13px;border:1px solid #b78d4b;border-radius:24px;background:#4a142b;color:#fff;font-size:12px;font-weight:800;box-shadow:0 3px 12px #0003}
+body.lb-light-theme #lbInstallApp{background:#fff;color:#4a142b;border-color:#aaa}
+#lbInstallApp[hidden]{display:none!important}
+@media(max-width:620px){#lbInstallApp{top:54px;right:10px;padding:8px 11px;font-size:11px}}
+</style>
+<script id="lb-global-install-button-script">
+(function(){
+ let installPrompt=null;
+ function init(){
+  if(!document.getElementById("lbInstallApp")){
+   const b=document.createElement("button");b.id="lbInstallApp";b.type="button";b.textContent="⬇ Install app";b.setAttribute("aria-label","Install LOVERBIRDS GLOBAL app");b.hidden=true;document.body.appendChild(b);
+   b.addEventListener("click",async function(){
+    if(installPrompt){installPrompt.prompt();try{await installPrompt.userChoice}catch(e){}installPrompt=null;b.hidden=true;return;}
+    const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    alert(ios?"To install LOVERBIRDS GLOBAL, tap Share in Safari, then choose Add to Home Screen.":"To install LOVERBIRDS GLOBAL, open your browser menu and choose Install app or Add to Home screen.");
+   });
+  }
+  if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(e){console.warn("App install service worker registration failed",e);});}
+ }
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installPrompt=e;const b=document.getElementById("lbInstallApp");if(b)b.hidden=false;});
+ window.addEventListener("appinstalled",function(){installPrompt=null;const b=document.getElementById("lbInstallApp");if(b)b.hidden=true;});
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script>
+</body></html>
