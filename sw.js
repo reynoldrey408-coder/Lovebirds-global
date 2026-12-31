@@ -28,3 +28,29 @@ self.addEventListener('notificationclick', function(event) {
     return clients.openWindow(target);
   }));
 });
+
+/* PWA shell support — keep the existing push-notification handlers above. */
+const LB_PWA_CACHE = 'loverbirds-pwa-shell-v1';
+self.addEventListener('install', function(event) {
+  event.waitUntil(caches.open(LB_PWA_CACHE).then(function(cache) {
+    return cache.addAll(['/', '/site.webmanifest', '/favicon-premium.svg']);
+  }).then(function() { return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function(event) {
+  event.waitUntil(caches.keys().then(function(keys) {
+    return Promise.all(keys.filter(function(key) { return key.startsWith('loverbirds-pwa-shell-') && key !== LB_PWA_CACHE; }).map(function(key) { return caches.delete(key); }));
+  }).then(function() { return self.clients.claim(); }));
+});
+self.addEventListener('fetch', function(event) {
+  const request = event.request;
+  if (request.method !== 'GET' || request.mode !== 'navigate') return;
+  event.respondWith(fetch(request).then(function(response) {
+    if (response && response.ok) {
+      const copy = response.clone();
+      caches.open(LB_PWA_CACHE).then(function(cache) { cache.put('/', copy); });
+    }
+    return response;
+  }).catch(function() {
+    return caches.match('/').then(function(cached) { return cached || Response.error(); });
+  }));
+});
