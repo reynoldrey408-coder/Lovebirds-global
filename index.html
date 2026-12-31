@@ -558,4 +558,53 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 </script>
-</body></html>
+<style id="lb-full-theme-style">
+body.lb-light-theme,body.lb-light-theme:has(#appView:not(.hidden)){background:#f4f4f6!important;color:#17171b!important}
+body.lb-light-theme:before{display:none!important}
+body.lb-light-theme #appView.wrap{background:#f4f4f6!important;color:#17171b!important}
+body.lb-light-theme #appView .swipe-top{background:#fff!important;color:#17171b!important;border-bottom:1px solid #ddd!important}
+body.lb-light-theme #appView .swipe-top .brand{color:#4a142b!important}
+body.lb-light-theme #appView .category{color:#444!important}
+body.lb-light-theme #appView .category.active{background:#ececf0!important;color:#17171b!important;border-color:#ccc!important}
+body.lb-light-theme #appView .swipe-content{background:#f4f4f6!important;color:#17171b!important}
+body.lb-light-theme #appView .swipe-nav{background:#fff!important;border-top:1px solid #ddd!important;box-shadow:0 -8px 25px #0001!important}
+body.lb-light-theme #appView .swipe-nav button{color:#666!important}
+body.lb-light-theme #appView .swipe-nav button.active{color:#4a142b!important}
+body.lb-light-theme #appView .panel,body.lb-light-theme #appView .feature-panel,body.lb-light-theme #appView .feature-card,body.lb-light-theme #appView .lb-settings-page,body.lb-light-theme #appView .lb-profile-premium,body.lb-light-theme #appView .lb-about-panel,body.lb-light-theme #appView .lb-legal-page,body.lb-light-theme #appView .person,body.lb-light-theme #appView .moderation-row{background:#fff!important;color:#17171b!important;border-color:#dedee4!important;box-shadow:0 5px 20px #0000000a!important}
+body.lb-light-theme #appView h1,body.lb-light-theme #appView h2,body.lb-light-theme #appView h3,body.lb-light-theme #appView h4,body.lb-light-theme #appView p,body.lb-light-theme #appView label,body.lb-light-theme #appView small,body.lb-light-theme #appView li,body.lb-light-theme #appView .muted{color:#333!important}
+body.lb-light-theme #appView input,body.lb-light-theme #appView select,body.lb-light-theme #appView textarea,body.lb-light-theme #appView .chatlog{background:#fff!important;color:#17171b!important;border-color:#ccc!important}
+body.lb-light-theme #appView .plain,body.lb-light-theme #appView .lb-settings-link{background:#f1f1f4!important;color:#222!important;border-color:#ddd!important}
+body.lb-light-theme #appView .bubble{background:#ececf1!important;color:#17171b!important}
+body.lb-light-theme #appView .bubble.mine{background:#f7dce7!important;color:#3a1024!important}
+body.lb-light-theme #appView .lb-visitors-premium{background:#fafafa!important;color:#17171b!important;border-color:#ddd!important}
+body.lb-light-theme #appView .lb-legal-links button,body.lb-light-theme #appView .lb-legal-links a{color:#7b2144!important}
+body.lb-light-theme #appView .lb-premium-event{background:#fafafa!important;color:#222!important;border-color:#ddd!important}
+body.lb-light-theme #appView .lb-premium-event *{color:#333!important}
+body.lb-light-theme #appView .profile-card{background:#e9e9ed!important}
+body.lb-light-theme #appView .profile-info,body.lb-light-theme #appView .profile-info *{color:#fff!important}
+body.lb-light-theme .auth,body.lb-light-theme .panel{background:#fff!important;color:#17171b!important;border-color:#ddd!important}
+body.lb-light-theme .field input,body.lb-light-theme .field select,body.lb-light-theme .field textarea{background:#fff!important;color:#17171b!important;border-color:#ccc!important}
+#lbThemeToggle{position:fixed;right:12px;top:12px;z-index:9999;padding:9px 13px;border:1px solid #b78d4b;border-radius:24px;background:#17171b;color:#fff;font-size:12px;font-weight:800;box-shadow:0 3px 12px #0003}
+body.lb-light-theme #lbThemeToggle{background:#fff;color:#4a142b;border-color:#aaa}
+@media(max-width:620px){#lbThemeToggle{top:10px;right:10px;padding:8px 11px;font-size:11px}}
+</style>
+<script id="lb-full-theme-toggle">
+(function(){
+ const key="lb_site_theme";
+ function apply(theme){
+  document.body.classList.toggle("lb-light-theme",theme==="light");
+  const b=document.getElementById("lbThemeToggle");
+  if(b){b.textContent=theme==="light"?"☾ Dark":"☀ Light";b.setAttribute("aria-label",theme==="light"?"Switch to dark theme":"Switch to light theme");b.setAttribute("aria-pressed",String(theme==="light"));}
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=theme==="light"?"#f4f4f6":"#4a142b";
+ }
+ function init(){
+  if(!document.getElementById("lbThemeToggle")){
+   const b=document.createElement("button");b.id="lbThemeToggle";b.type="button";b.onclick=function(){const next=document.body.classList.contains("lb-light-theme")?"dark":"light";try{localStorage.setItem(key,next)}catch(e){}apply(next)};
+   document.body.appendChild(b);
+  }
+  let theme="dark";try{theme=localStorage.getItem(key)||"dark"}catch(e){}
+  apply(theme);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script></body></html>
