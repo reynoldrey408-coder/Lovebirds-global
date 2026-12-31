@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
-<title id="title">LOVERBIRDS GLOBAL</title>
-<rect width="512" height="512" rx="116" fill="#4a142b"/>
-<circle cx="256" cy="256" r="166" fill="none" stroke="#fff8ef" stroke-width="24"/>
-<path d="M90 256h332M256 90v332" fill="none" stroke="#fff8ef" stroke-width="17" stroke-linecap="round"/>
-<path d="M256 90c-55 43-83 101-83 166s28 123 83 166M256 90c55 43 83 101 83 166s-28 123-83 166" fill="none" stroke="#fff8ef" stroke-width="18" stroke-linecap="round"/>
-<path d="M119 174c39 27 86 41 137 41s98-14 137-41M119 338c39-27 86-41 137-41s98 14 137 41" fill="none" stroke="#fff8ef" stroke-width="15" stroke-linecap="round"/>
+<title id="title">LBG — LOVERBIRDS GLOBAL</title>
+<rect width="512" height="512" rx="112" fill="#4a142b"/>
+<rect x="17" y="17" width="478" height="478" rx="98" fill="none" stroke="#8e5268" stroke-width="5"/>
+<text x="256" y="310" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="900" letter-spacing="-9" fill="#fff8ef">LBG</text>
 </svg>
