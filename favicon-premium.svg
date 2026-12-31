@@ -1,35 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
 <title id="title">LOVERBIRDS GLOBAL</title>
-<defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7d0920"/><stop offset=".52" stop-color="#300817"/><stop offset="1" stop-color="#10050d"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3bd"/><stop offset=".32" stop-color="#e7b653"/><stop offset=".65" stop-color="#fff0ad"/><stop offset="1" stop-color="#a96a1a"/></linearGradient>
- <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff5a70"/><stop offset="1" stop-color="#c90d37"/></linearGradient>
- <linearGradient id="birdA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffcf68"/><stop offset=".48" stop-color="#f36a32"/><stop offset="1" stop-color="#a91c32"/></linearGradient>
- <linearGradient id="birdB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe18a"/><stop offset=".48" stop-color="#e94c35"/><stop offset="1" stop-color="#2e9b63"/></linearGradient>
- <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
-</defs>
-<rect width="512" height="512" rx="112" fill="#050308"/>
-<rect x="12" y="12" width="488" height="488" rx="100" fill="url(#bg)" stroke="url(#gold)" stroke-width="8"/>
-<rect x="25" y="25" width="462" height="462" rx="88" fill="none" stroke="#f6d78a" stroke-opacity=".3" stroke-width="2"/>
-<circle cx="256" cy="206" r="155" fill="#ff244c" opacity=".14" filter="url(#glow)"/>
-<path d="M256 352C213 316 93 238 93 151 93 76 183 52 256 123 329 52 419 76 419 151c0 87-120 165-163 201Z" fill="#18040e" stroke="url(#gold)" stroke-width="10" stroke-linejoin="round"/>
-<!-- left lovebird -->
-<path d="M139 286c-10-53 1-112 38-145 26-23 64-23 86 0 19 20 18 48 2 70-12 17-30 27-37 48-7 22 1 44 20 67l-77 17c-16-14-26-33-32-57Z" fill="url(#birdA)" stroke="#40101b" stroke-width="7"/>
-<path d="M161 274c5-44 29-79 62-92 18-7 36-4 47 8-21 5-35 17-43 36-10 23-8 49 4 77-28-1-52-11-70-29Z" fill="#ffd56d" opacity=".85"/>
-<path d="M235 153c18-7 35 1 42 16-14 1-24 8-30 19-12-7-17-20-12-35Z" fill="#f9c66b"/>
-<path d="M251 172l34 12-30 13c-9-6-11-15-4-25Z" fill="#f4bd58"/>
-<circle cx="230" cy="164" r="7" fill="#241019"/><circle cx="232" cy="162" r="2.5" fill="#fff"/>
-<!-- right lovebird -->
-<path d="M373 286c10-53-1-112-38-145-26-23-64-23-86 0-19 20-18 48-2 70 12 17 30 27 37 48 7 22-1 44-20 67l77 17c16-14 26-33 32-57Z" fill="url(#birdB)" stroke="#40101b" stroke-width="7"/>
-<path d="M351 274c-5-44-29-79-62-92-18-7-36-4-47 8 21 5 35 17 43 36 10 23 8 49-4 77 28-1 52-11 70-29Z" fill="#65b66a" opacity=".9"/>
-<path d="M277 153c-18-7-35 1-42 16 14 1 24 8 30 19 12-7 17-20 12-35Z" fill="#f8b95e"/>
-<path d="M261 172l-34 12 30 13c9-6 11-15 4-25Z" fill="#f4bd58"/>
-<circle cx="282" cy="164" r="7" fill="#241019"/><circle cx="284" cy="162" r="2.5" fill="#fff"/>
-<!-- central heart -->
-<path d="M256 344c-23-19-59-44-59-72 0-25 29-37 49-17l10 10 10-10c20-20 49-8 49 17 0 28-36 53-59 72Z" fill="url(#red)" stroke="url(#gold)" stroke-width="7" stroke-linejoin="round"/>
-<path d="M219 278c2-9 12-14 21-9" fill="none" stroke="#ffb9b9" stroke-width="6" stroke-linecap="round" opacity=".8"/>
-<path d="M256 372v13" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
-<path d="M205 405h102" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
-<text x="256" y="443" text-anchor="middle" font-family="Georgia,serif" font-size="31" font-weight="bold" letter-spacing="1.5" fill="url(#gold)">LOVERBIRDS</text>
-<text x="256" y="474" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" letter-spacing="9" fill="#fff3d5">GLOBAL</text>
+<rect width="512" height="512" rx="116" fill="#f52f50"/>
+<path fill="#fff" d="M256 402c-18-14-126-91-157-168-28-69 7-139 76-145 36-3 66 16 81 46 15-30 45-49 81-46 69 6 104 76 76 145-31 77-139 154-157 168Z"/>
+<path fill="#f52f50" d="M256 354c-34-25-93-75-111-120-17-42 2-82 40-85 28-2 48 18 54 45 6-27 26-47 54-45 38 3 57 43 40 85-18 45-77 95-111 120Z"/>
+<path fill="#fff" d="M256 354c-27-20-70-56-91-91 26 4 49-5 65-24 11-13 20-29 26-47 6 18 15 34 26 47 16 19 39 28 65 24-21 35-64 71-91 91Z"/>
+<path fill="#f52f50" d="M256 322c-15-12-31-26-44-41 18-3 33-12 44-26 11 14 26 23 44 26-13 15-29 29-44 41Z"/>
 </svg>
