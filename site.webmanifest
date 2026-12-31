@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "LOVERBIRDS GLOBAL",
+  "short_name": "LOVERBIRDS",
+  "description": "Meet people, make meaningful connections and discover dating opportunities worldwide.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08090d",
+  "theme_color": "#4a142b",
+  "icons": [
+    {
+      "src": "/favicon-premium.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
