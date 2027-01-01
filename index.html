@@ -777,4 +777,33 @@ body.lb-light-theme #lbInstallApp{background:#fff;color:#4a142b;border-color:#aa
   }
 }
 </style>
+<style id="lb-profile-viewport-fix">
+/* Keep the member app itself inside the viewport. Long Profile content scrolls
+   inside its content region rather than moving the whole website underneath the
+   fixed bottom navigation. */
+body:has(#appView:not(.hidden)){overflow:hidden}
+#appView.wrap{height:100dvh;max-height:100dvh;overflow:hidden}
+#appView #pageContent{
+  min-height:0!important;
+  height:calc(100dvh - 92px - env(safe-area-inset-bottom))!important;
+  max-height:calc(100dvh - 92px - env(safe-area-inset-bottom))!important;
+  overflow-x:hidden;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+  scrollbar-width:thin;
+}
+#appView #pageContent>.profile-screen{
+  min-height:0!important;
+  margin-bottom:0!important;
+  padding-bottom:24px;
+}
+@media(max-width:620px){
+  #appView #pageContent{
+    height:calc(100dvh - 82px - env(safe-area-inset-bottom))!important;
+    max-height:calc(100dvh - 82px - env(safe-area-inset-bottom))!important;
+    padding-bottom:8px;
+  }
+}
+</style>
 </body></html>
