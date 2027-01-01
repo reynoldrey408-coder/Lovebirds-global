@@ -496,6 +496,30 @@ body:has(#appView:not(.hidden)){background:#2a111c!important;color:#f8e8c7!impor
   #appView .swipe-actions{flex:0 0 auto!important;margin: auto auto 0!important;padding:10px 8px 8px!important}
 }
 </style>
+<style id="lb-member-home-spacing-fix">
+/* Members Home: keep the swipe deck compact so the action buttons sit
+   directly under the profile instead of leaving a large empty area. */
+@media(max-width:620px){
+  #appView .swipe-content{
+    min-height:0!important;
+    height:auto!important;
+    display:block!important;
+    padding-bottom:8px!important;
+  }
+  #appView #pageContent{
+    min-height:0!important;
+    height:auto!important;
+    display:block!important;
+  }
+  #appView .profile-card{
+    margin-top:0!important;
+  }
+  #appView .swipe-actions{
+    margin:0!important;
+    padding:10px 8px 8px!important;
+  }
+}
+</style>
 </head><body>
 <div id="lbFiveSecondSplash" role="status" aria-label="LOVERBIRDS GLOBAL is starting"><img src="/favicon-premium.svg" alt="LOVERBIRDS GLOBAL"></div>
 <div id="authView" class="wrap hidden"><main class="panel auth"><div class="brand center">♥ LOVERBIRDS GLOBAL</div><h1 class="center">Meet someone special</h1><p class="center muted">Real connections. Worldwide.</p>
