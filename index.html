@@ -708,4 +708,18 @@ body.lb-light-theme #lbInstallApp{background:#fff;color:#4a142b;border-color:#aa
 })();
 </script><script id="lbFiveSecondSplashTimer">(function(){var splash=document.getElementById("lbFiveSecondSplash");if(!splash)return;window.setTimeout(function(){splash.classList.add("lb-splash-hide");window.setTimeout(function(){splash.remove()},260)},5000)})();</script>
 
+<style id="lb-member-home-space-final">
+/* Final mobile Members Home spacing override: content should end after the swipe controls. */
+@media(max-width:620px){
+  #appView .swipe-content{
+    min-height:0!important;
+    height:auto!important;
+    padding-bottom:0!important;
+  }
+  #appView .swipe-actions{
+    margin-bottom:0!important;
+    padding-bottom:10px!important;
+  }
+}
+</style>
 </body></html>
