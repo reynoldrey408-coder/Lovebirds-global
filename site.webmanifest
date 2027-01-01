@@ -11,9 +11,15 @@
   "theme_color": "#4a142b",
   "icons": [
     {
-      "src": "/favicon-premium.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/loverbirds-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/loverbirds-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
