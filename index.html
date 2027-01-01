@@ -722,4 +722,59 @@ body.lb-light-theme #lbInstallApp{background:#fff;color:#4a142b;border-color:#aa
   }
 }
 </style>
+<style id="lb-responsive-fit-all">
+/* Responsive Members Home: fit the complete swipe experience inside the viewport
+   on Android, iPhone, and desktop Windows without changing authentication. */
+#appView .swipe-content{display:flex;flex-direction:column;min-height:0!important;height:auto!important}
+#appView .profile-card{flex:1 1 auto;min-height:0!important;height:auto!important;max-height:none!important}
+#appView .swipe-actions{flex:0 0 auto;margin:0!important}
+@media(max-width:620px){
+  body:has(#appView:not(.hidden)){overflow:hidden}
+  #appView.wrap{height:100dvh;min-height:100dvh;max-height:100dvh;overflow:hidden}
+  #appView .swipe-content{
+    flex:1 1 auto;
+    overflow:hidden;
+    padding:0!important;
+  }
+  #appView .profile-card{
+    width:100%;
+    flex:1 1 auto;
+    min-height:0!important;
+    max-height:none!important;
+    border-radius:16px;
+  }
+  #appView .profile-info{bottom:10px}
+  #appView .swipe-actions{
+    height:clamp(76px,12dvh,104px);
+    min-height:76px;
+    padding:8px 8px 10px!important;
+    gap:clamp(6px,2.5vw,14px);
+  }
+  #appView .swipe-actions button{
+    width:clamp(46px,12vw,64px);
+    height:clamp(46px,12vw,64px);
+  }
+  #appView .swipe-actions button.pass{
+    width:clamp(54px,14vw,72px);
+    height:clamp(54px,14vw,72px);
+  }
+  #appView .swipe-actions button.like{
+    width:clamp(58px,15vw,76px);
+    height:clamp(58px,15vw,76px);
+  }
+}
+@media(min-width:621px){
+  #appView.wrap{height:100dvh;min-height:100dvh;max-height:100dvh;overflow:hidden}
+  #appView .swipe-content{
+    max-width:1000px;
+    width:100%;
+    margin:0 auto;
+    overflow:hidden;
+  }
+  #appView .profile-card{
+    flex:1 1 auto;
+    min-height:0!important;
+  }
+}
+</style>
 </body></html>
