@@ -523,9 +523,6 @@ body:has(#appView:not(.hidden)){background:#2a111c!important;color:#f8e8c7!impor
 <style id="lb-refresh-and-one-inch-space">
 /* Members Home viewport polish: reserve about one inch between swipe actions
    and the fixed bottom navigation while keeping the layout responsive. */
-#appView .swipe-actions{margin-bottom:1in!important}
-@media(max-width:620px){
-  #appView .swipe-actions{margin-bottom:1in!important}
   #appView .swipe-content{padding-bottom:0!important}
   #appView .profile-card{height:calc(100dvh - 320px)!important;min-height:320px!important}
 }
@@ -805,7 +802,7 @@ body:has(#appView:not(.hidden)){overflow:hidden}
   height:calc(100dvh - 92px - env(safe-area-inset-bottom))!important;
   max-height:calc(100dvh - 92px - env(safe-area-inset-bottom))!important;
   overflow-x:hidden;
-  overflow-y:auto;
+  overflow-y:hidden;
   -webkit-overflow-scrolling:touch;
   overscroll-behavior-y:contain;
   scrollbar-width:thin;
