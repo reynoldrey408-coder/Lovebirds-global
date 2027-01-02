@@ -743,8 +743,8 @@ body.lb-light-theme #lbInstallApp{background:#fff;color:#4a142b;border-color:#aa
 #appView .profile-card{flex:1 1 auto;min-height:0!important;height:auto!important;max-height:none!important}
 #appView .swipe-actions{flex:0 0 auto;margin:0!important}
 @media(max-width:620px){
-  body:has(#appView:not(.hidden)){overflow:hidden}
-  #appView.wrap{height:100dvh;min-height:100dvh;max-height:100dvh;overflow:hidden}
+  body:has(#appView:not(.hidden)){overflow:auto}
+  #appView.wrap{min-height:100dvh;overflow:visible}
   #appView .swipe-content{
     flex:1 1 auto;
     overflow:hidden;
@@ -778,7 +778,7 @@ body.lb-light-theme #lbInstallApp{background:#fff;color:#4a142b;border-color:#aa
   }
 }
 @media(min-width:621px){
-  #appView.wrap{height:100dvh;min-height:100dvh;max-height:100dvh;overflow:hidden}
+  #appView.wrap{min-height:100dvh;overflow:visible}
   #appView .swipe-content{
     max-width:1000px;
     width:100%;
@@ -795,14 +795,14 @@ body.lb-light-theme #lbInstallApp{background:#fff;color:#4a142b;border-color:#aa
 /* Keep the member app itself inside the viewport. Long Profile content scrolls
    inside its content region rather than moving the whole website underneath the
    fixed bottom navigation. */
-body:has(#appView:not(.hidden)){overflow:hidden}
-#appView.wrap{height:100dvh;max-height:100dvh;overflow:hidden}
+body:has(#appView:not(.hidden)){overflow:auto}
+#appView.wrap{min-height:100dvh;overflow:visible}
 #appView #pageContent{
   min-height:0!important;
   height:calc(100dvh - 92px - env(safe-area-inset-bottom))!important;
   max-height:calc(100dvh - 92px - env(safe-area-inset-bottom))!important;
   overflow-x:hidden;
-  overflow-y:hidden;
+  overflow-y:auto;
   -webkit-overflow-scrolling:touch;
   overscroll-behavior-y:contain;
   scrollbar-width:thin;
