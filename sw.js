@@ -33,7 +33,7 @@ self.addEventListener('notificationclick', function(event) {
 const LB_PWA_CACHE = 'loverbirds-pwa-shell-v1';
 self.addEventListener('install', function(event) {
   event.waitUntil(caches.open(LB_PWA_CACHE).then(function(cache) {
-    return cache.addAll(['/', '/site.webmanifest', '/favicon-premium.svg']);
+    return cache.addAll(['/', '/site.webmanifest', '/favicon-premium.svg', '/api/config']);
   }).then(function() { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function(event) {
