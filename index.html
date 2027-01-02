@@ -644,10 +644,10 @@ body.lb-light-theme .field input,body.lb-light-theme .field select,body.lb-light
 .lb-profile-top-actions #lbInstallApp{background:#4a142b!important;color:#fff!important;border:1px solid #b78d4b!important}
 body.lb-light-theme .lb-profile-top-actions #lbThemeToggle{background:#fff!important;color:#4a142b!important}
 body.lb-light-theme .lb-profile-top-actions #lbInstallApp{background:#fff!important;color:#4a142b!important}
-#lbInstallApp{position:fixed;right:12px;top:58px;z-index:9998;padding:8px 13px;border:1px solid #b78d4b;border-radius:24px;background:#4a142b;color:#fff;font-size:12px;font-weight:800;box-shadow:0 3px 12px #0003}
+#lbInstallApp{display:block;width:100%;margin:14px 0 0;padding:11px 13px;border:1px solid #b78d4b;border-radius:24px;background:#4a142b;color:#fff;font-size:12px;font-weight:800;box-shadow:0 3px 12px #0003}
 body.lb-light-theme #lbInstallApp{background:#fff;color:#4a142b;border-color:#aaa}
 #lbInstallApp[hidden]{display:none!important}
-@media(max-width:620px){#lbInstallApp{top:54px;right:10px;padding:8px 11px;font-size:11px}}
+@media(max-width:620px){#lbInstallApp{padding:11px;font-size:11px}}
 @media(max-width:620px){.lb-profile-top-actions{gap:5px!important}.lb-profile-top-actions .lb-profile-action{height:34px!important;padding:0 8px!important;font-size:10px!important}}
 </style>
 <script id="lb-full-theme-toggle">
@@ -698,7 +698,7 @@ body.lb-light-theme #lbInstallApp{background:#fff;color:#4a142b;border-color:#aa
   const b=document.createElement("button");
   b.type="button";b.id="lbInstallApp";b.textContent="Install LOVERBIRDS GLOBAL";
   b.setAttribute("aria-label","Install LOVERBIRDS GLOBAL app");
-  document.body.appendChild(b);
+  document.querySelector("#authView main.panel.auth")?.appendChild(b);
   if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)b.hidden=true;
  }
  function close(){const m=document.getElementById("lbInstallPrompt");if(m)m.classList.remove("lb-open")}
@@ -715,7 +715,7 @@ body.lb-light-theme #lbInstallApp{background:#fff;color:#4a142b;border-color:#aa
    close();
   }
  });
- window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installPrompt=e;installPromptReady=true;const b=getButton();if(b)b.hidden=false;});
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installPrompt=e;installPromptReady=true;const b=getButton();if(b)b.hidden=document.getElementById("authView")?.classList.contains("hidden")!==false;});
  window.addEventListener("appinstalled",function(){installPrompt=null;close();const b=getButton();if(b)b.hidden=true});
  ensureButton();
  if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(e){console.warn("App install service worker registration failed",e)});}
